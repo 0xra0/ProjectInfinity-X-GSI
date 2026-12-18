@@ -71,7 +71,7 @@ Do not flash a compressed `.xz` directly, do not flash this system image to `boo
 - Banking applications worked with and without root in testing. Google certification, Play Integrity, DRM levels, and device-specific vendor features are not guaranteed. For Google Pay, use stock firmware or an alternative payment method.
 - The December images include signed AVB footers and system hashtrees. Prepare AVB according to the device's installation procedure.
 - The GApps test logs showed bursts of SurfaceFlinger mapper metadata errors, Google Play services configuration retries, and vendor charging-driver diagnostics. [Device proof](docs/DEVICE_TESTING.md)
-- An OTA updater entry in the UI does not establish a supported OTA upgrade path for these releases. Use the release assets and installation guide.
+- OTA updates are not supported for these releases. An OTA updater entry in the UI does not provide a supported update path. Download Vanilla or GApps `.img` manually from the GitHub release files and follow the installation guide.
 - This is a native Android 17 build using the selected Android 17 dependency set.
 
 ## Repository contents
