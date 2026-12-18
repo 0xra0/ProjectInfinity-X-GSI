@@ -1,0 +1,10 @@
+ro.product.vendor.device=dew
+ro.system.build.fingerprint=google/infinity_tdgsi_arm64/tdgsi_arm64_ab:17/CP2A.260605.016/eng.androi:userdebug/release-keys
+ro.build.flavor=infinity_tdgsi_arm64-user
+ro.infinity.version=4.2
+init.svc.teei_daemon=running
+init.svc.vold=running
+init.svc.zygote=running
+init.svc.surfaceflinger=running
+sys.boot_completed=1
+selinux=Enforcing

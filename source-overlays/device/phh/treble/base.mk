@@ -71,6 +71,7 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     device/phh/treble/rw-system.sh:system/bin/rw-system.sh \
     device/phh/treble/phh-on-boot.sh:system/bin/phh-on-boot.sh \
+    device/phh/treble/phh-device-props.sh:system/bin/phh-device-props.sh \
     device/phh/treble/power-mode-monitor.sh:system/bin/power-mode-monitor.sh \
     device/phh/treble/phh-on-data.sh:system/bin/phh-on-data.sh \
     device/phh/treble/phh-prop-handler.sh:system/bin/phh-prop-handler.sh \
@@ -253,12 +254,6 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     QcRilAm
 
-# screen attention: keeps the screen on while a face is in front of the camera
-PRODUCT_PACKAGES += \
-    RestlessAttention
-PRODUCT_COPY_FILES += \
-    device/phh/treble/attention/privapp-permissions-com.restlessos.attention.xml:system/etc/permissions/privapp-permissions-com.restlessos.attention.xml
-
 PRODUCT_PACKAGES += \
     slsi-booted \
     Iwlan \
@@ -277,10 +272,6 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/window_extensions.mk)
 PRODUCT_PRODUCT_PROPERTIES += \
     persist.settings.large_screen_opt.enabled=true
 
-# Request only the VNDK snapshots this tree actually carries: board_config.mk
-# hard-errors ("VNDK version N not found") on a missing one, and the A17
-# manifest has no prebuilts/vndk/v30.
+# Only request legacy snapshots that are present in this checkout.
 PRODUCT_EXTRA_VNDK_VERSIONS += \
     $(foreach v,28 29 30,$(if $(wildcard prebuilts/vndk/v$(v)/*/Android.bp),$(v)))
-
-$(call inherit-product, device/phh/treble/flags.mk)

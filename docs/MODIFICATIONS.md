@@ -27,8 +27,8 @@ These are source-level changes, not claims that every affected feature or device
 ## Policy, boot, and build integration
 
 - ADB authentication follows `ro.adb.secure`, with a secure default. The supplied images have `ro.adb.secure=1`.
-- GSI policy adaptation includes permissive-domain list/build handling; this does not establish a measured runtime SELinux status on a device.
-- First-stage mount compatibility changes can tolerate selected AVB/dm-verity setup failures. This is a real verified-boot tradeoff, not a stock security-equivalent configuration.
+- The December builds applied Doze-off's `early-fs` device identity patch. This supplies stock properties before MicroTrust starts and removes the `post-fs` restart of `teei_daemon`. [Patch 0003](../gsi/patches-17/release-builds/platform_device_phh_treble/0003-securize-set-the-device-props-on-early-fs.patch)
+- Both December images booted with SELinux enforcing on the tested `dew`. Their signed AVB footers and system hashtrees passed host checks. [Device proof](DEVICE_TESTING.md)
 - The real `packages/modules/Virtualization` implementation is retained. Replacement `gsi_stubs` and related conflicting removal patches were excluded or reverted. AppSearch's separate isolated-storage adaptation was reapplied as recorded in the triage.
 - APN conflicts, Android 17 API surface changes, missing VNDK inputs, and duplicate `ro.infinity.device` emission were corrected for this source tree.
 - Host-side GNU diff selection and recovery of missing reference Git objects resolved build-host issues. They are not extra phone features and did not require disabling API checks.

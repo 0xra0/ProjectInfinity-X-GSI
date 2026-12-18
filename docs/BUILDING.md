@@ -39,6 +39,12 @@ Dry-run output is a review aid, not proof that the sequence will apply without c
 
 The original collection targets another ROM and some patch assumptions do not hold for Infinity. Preserve the real virtualization tree, review VNDK selection and APN changes, and retain the final security/policy decisions described in the triage. Do not repeatedly run the full fuzzy patch driver over an already patched tree; later patches can change earlier patch context.
 
+The December 18 images add release-builds patch 0003 after the two preceding device property patches. In an already prepared Android tree with patches 0001 and 0002 applied, apply it from the Android checkout before starting either build. [Patch 0003](../gsi/patches-17/release-builds/platform_device_phh_treble/0003-securize-set-the-device-props-on-early-fs.patch)
+
+```sh
+git -C device/phh/treble am /path/to/ProjectInfinity-X-GSI/gsi/patches-17/release-builds/platform_device_phh_treble/0003-securize-set-the-device-props-on-early-fs.patch
+```
+
 `source-overlays/` contains selected current files touched by patch inputs and explicit integration fixes, with hashes and absent-path records. Use it for comparison/hand-porting. Do not copy it blindly over a different upstream revision; it is not a tested automatic installer or a complete corresponding-source reconstruction.
 
 ## 3. Install product definitions

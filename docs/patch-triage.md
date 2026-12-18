@@ -133,3 +133,6 @@ Validation: all 106 repaired projects passed Git connectivity checks, and the
 original pinned manifest export plus `grep -Ev "proprietary_"` succeeded. Reports:
 `out/git-reference-connectivity-check.json` and
 `out/build-manifest-repair-verified.xml`. No ROM build was run during this repair.
+## December 18 boot fix
+
+The December 18 binaries use the later Doze-off release-builds patch 0003. It runs the stock device identity helper on `early-fs`, then the vendor starts MediaTek MicroTrust on `fs`. This replaces the earlier attempt to restart `teei_daemon` from `post-fs`. Both rebuilt images reached Android on the documented `dew` setup. [Patch 0003](../gsi/patches-17/release-builds/platform_device_phh_treble/0003-securize-set-the-device-props-on-early-fs.patch) · [Device evidence](DEVICE_TESTING.md)

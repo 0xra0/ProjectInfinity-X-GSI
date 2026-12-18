@@ -4,7 +4,7 @@
 
 This is a personal GSI adaptation of ProjectInfinity-X with TrebleDroid integration, MediaTek-oriented display compatibility work, and a choice of vanilla or MindTheGapps images. It is an independent community build, not an official ProjectInfinity-X release.
 
-[Download both variants](https://github.com/0xra0/ProjectInfinity-X-GSI/releases/tag/v4.2-android17-20261113) · [Installation](docs/INSTALLATION.md) · [Build guide](docs/BUILDING.md) · [Changes](docs/MODIFICATIONS.md) · [Report an issue](https://github.com/0xra0/ProjectInfinity-X-GSI/issues/new/choose)
+[Download both variants](https://github.com/0xra0/ProjectInfinity-X-GSI/releases/tag/v4.2-android17-20261218) · [Device proof](docs/DEVICE_TESTING.md) · [Installation](docs/INSTALLATION.md) · [Build guide](docs/BUILDING.md) · [Changes](docs/MODIFICATIONS.md) · [Report an issue](https://github.com/0xra0/ProjectInfinity-X-GSI/issues/new/choose)
 
 ## Release overview
 
@@ -13,18 +13,19 @@ This is a personal GSI adaptation of ProjectInfinity-X with TrebleDroid integrat
 | ROM | ProjectInfinity-X 4.2 |
 | Android | 17 / API 37 |
 | Platform build ID | `CP2A.260605.016` |
-| Android security patch property | `2026-11-01` |
+| Android security patch property | `2026-12-01` |
 | Architecture / layout | ARM64, A/B / system-as-root; ARM32 compatibility components included |
 | Product device | `tdgsi_arm64_ab` |
 | Image format | Raw ext4 system filesystem, distributed as `.img.xz` |
 | Variants | Vanilla; GApps with MindTheGapps `cinnamonbun` |
-| Initial release | `v4.2-android17-20261113` (experimental prerelease) |
-| Vanilla image build date | November 12, 2026 |
-| GApps image build date | November 13, 2026 |
-| Main device of interest | POCO C85 (`dew`); other devices require individual validation |
-| Validation status | Both image builds succeeded; filesystem contents inspected; physical-device boot and hardware testing not established |
+| Current release | `v4.2-android17-20261218` |
+| Image build date | December 18, 2026 |
+| Tested device | `dew`, MediaTek MT6769, HyperOS `OS3.0.301.0.WBNEUXM` vendor (Android 15) |
+| Validation status | Both variants reached Android on physical hardware and reported `sys.boot_completed=1` over ADB |
 
 The version and security patch values above are read from the supplied images. They are build properties, not certification or a claim that every device's firmware has the same patch level.
+
+The December rebuild sets the stock device identity before the MediaTek MicroTrust daemon starts. Both variants booted on `dew` with SELinux enforcing. The test page includes ADB evidence, screenshots, and recordings. [Device proof](docs/DEVICE_TESTING.md)
 
 ## Choose an image
 
@@ -64,11 +65,12 @@ Do not flash a compressed `.xz` directly, do not flash this system image to `boo
 
 ## Known limitations
 
-- POCO C85 is the development target, not a verified working-device certification. Calls, mobile data, IMS/VoLTE, Wi-Fi, Bluetooth, cameras, fingerprint, encryption, display refresh rates, charging, and suspend must be tested on real hardware.
+- Boot validation covers the documented `dew` firmware and kernel combination. Calls, mobile data, IMS/VoLTE, Wi-Fi, Bluetooth, cameras, fingerprint, display refresh rates, charging, and suspend need dedicated testing.
 - The lunch target is `userdebug`, but both supplied images report `ro.build.type=user`, `ro.debuggable=0`, and `ro.adb.secure=1`. Do not assume `adb root` or automatic ADB authorization.
-- `ro.infinity.maintainer` is `UNKNOWN` in these existing images; this repository is maintained by `0xra0`. The binaries were not rebuilt merely to change that property.
+- The images report `ro.infinity.maintainer=UNKNOWN`. The repository maintainer is `0xra0`.
 - Google certification, Play Integrity, banking applications, DRM levels, and device-specific vendor features are not guaranteed.
-- GSI compatibility patches relax handling of some AVB/dm-verity failures. These images should not be treated as equivalent to a locked, stock verified-boot configuration.
+- The December images include signed AVB footers and system hashtrees. Prepare AVB according to the device's installation procedure.
+- The GApps test logs showed bursts of SurfaceFlinger mapper metadata errors, Google Play services configuration retries, and vendor charging-driver diagnostics. [Device proof](docs/DEVICE_TESTING.md)
 - An OTA updater entry in the UI does not establish a supported OTA upgrade path for these releases. Use the release assets and installation guide.
 - Android 16-era TrebleDroid repositories are used where the selected integration has no Android 17 counterpart. This is a custom Android 17 port, not a claim that every dependency is natively Android 17.
 

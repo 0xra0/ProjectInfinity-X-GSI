@@ -1,5 +1,12 @@
 # Changelog
 
+## v4.2-android17-20261218
+
+- Applied Doze-off's MicroTrust boot-order fix. Stock device identity is set during `early-fs`, before the vendor starts `teei_daemon`. The later daemon restart was removed.
+- Rebuilt Vanilla and MindTheGapps on Android 17, platform build `CP2A.260605.016`, with security patch property `2026-12-01`.
+- Confirmed both variants boot on `dew` with SELinux enforcing and `sys.boot_completed=1`. Verified Play Store, Play services, Google Services Framework, and Setup Wizard on the running GApps build.
+- Published verified image archives, SHA-256 checksums, source provenance, screenshots, recordings, and ADB evidence. [Device proof](docs/DEVICE_TESTING.md)
+
 ## v4.2-android17-20261113
 
 Initial experimental publication of the existing unofficial Infinity 4.2 / Android 17 ARM64 A/B images.

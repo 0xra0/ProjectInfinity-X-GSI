@@ -1,3 +1,6 @@
+on early-fs
+    exec - root -- /system/bin/phh-device-props.sh
+
 on post-fs
     exec - root -- /system/bin/vndk-detect
     exec - root -- /system/bin/rw-system.sh

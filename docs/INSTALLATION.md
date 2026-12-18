@@ -1,6 +1,6 @@
 # Installation and recovery
 
-These instructions describe the general ARM64 A/B GSI workflow. They do not replace a device-specific guide, and no physical-device boot result is claimed for the initial release. POCO C85 (`dew`) is the device of interest; confirm its actual firmware and partition requirements before proceeding.
+These instructions describe the general ARM64 A/B GSI workflow. Both December 18 images booted on `dew` with HyperOS `OS3.0.301.0.WBNEUXM` vendor and a 6.6.118 Android 15 kernel. Confirm your own firmware and partition layout before proceeding. [Device proof](DEVICE_TESTING.md)
 
 ## Prerequisites
 
@@ -24,13 +24,13 @@ Treble should report `true`, and the primary ABI should be `arm64-v8a`. A missin
 
 ## 1. Download, verify, and extract
 
-Choose **one** image from the [release](https://github.com/0xra0/ProjectInfinity-X-GSI/releases/tag/v4.2-android17-20261113). Download `SHA256SUMS` too.
+Choose **one** image from the [December 18 release](https://github.com/0xra0/ProjectInfinity-X-GSI/releases/tag/v4.2-android17-20261218). Download `SHA256SUMS` too.
 
 For example, for GApps:
 
 ```sh
 sha256sum --ignore-missing -c SHA256SUMS
-unxz -k ProjectInfinity-X-4.2-Android17-20261113-arm64-ab-gapps.img.xz
+unxz -k ProjectInfinity-X-4.2-Android17-20261218-arm64-ab-gapps.img.xz
 ```
 
 Require an `OK` result for the downloaded file. On Windows, use `Get-FileHash FILE -Algorithm SHA256` to compare against the checksum file, and extract XZ with a compatible archive utility. Keep the extracted `.img`; the `.xz` is a transport archive, not a directly flashable image.
@@ -68,7 +68,7 @@ The expected result is `yes`. From a running Android system, `adb reboot fastboo
 Example for GApps, from fastbootd:
 
 ```sh
-fastboot flash system ProjectInfinity-X-4.2-Android17-20261113-arm64-ab-gapps.img
+fastboot flash system ProjectInfinity-X-4.2-Android17-20261218-arm64-ab-gapps.img
 # Destructive: wipes user data. Required here for the initial clean installation.
 fastboot -w
 fastboot reboot
@@ -91,7 +91,7 @@ adb shell getprop ro.build.version.security_patch
 adb shell getprop ro.product.device
 ```
 
-Expected build values are `4.2`, `17`, `2026-11-01`, and `tdgsi_arm64_ab`. On GApps, you can also check package presence:
+Expected build values are `4.2`, `17`, and `2026-12-01`. The build target is `tdgsi_arm64_ab`; the runtime `ro.product.device` is populated from the device's own properties. On GApps, you can also check package presence:
 
 ```sh
 adb shell pm path com.android.vending

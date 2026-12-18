@@ -1,0 +1,15 @@
+ro.product.vendor.device=dew
+ro.build.flavor=infinity_tdgsi_arm64_gapps-user
+ro.system.build.fingerprint=google/infinity_tdgsi_arm64_gapps/tdgsi_arm64_ab:17/CP2A.260605.016/eng.androi:userdebug/release-keys
+ro.infinity.version=4.2
+ro.boot.slot_suffix=_a
+init.svc.teei_daemon=running
+init.svc.vold=running
+init.svc.zygote=running
+init.svc.surfaceflinger=running
+sys.boot_completed=1
+selinux=Enforcing
+com.android.vending package:/system/product/priv-app/Phonesky/Phonesky.apk
+com.google.android.gsf package:/system/system_ext/priv-app/GoogleServicesFramework/GoogleServicesFramework.apk
+com.google.android.gms package:/apex/com.google.android.gmssystem/priv-app/PrebuiltGmsCoreVic@361800000/PrebuiltGmsCoreVic.apk
+com.google.android.setupwizard package:/system/system_ext/priv-app/SetupWizard/SetupWizard.apk

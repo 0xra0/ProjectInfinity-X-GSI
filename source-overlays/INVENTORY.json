@@ -608,8 +608,8 @@
     {
       "path": "device/phh/treble/base.mk",
       "state": "present",
-      "bytes": 12133,
-      "sha256": "decf411f01b751abb7958bcfaec0ac25acfadd87c9d5a41396411a9c9ed0c45c"
+      "bytes": 11732,
+      "sha256": "369afaa5e0bec59497f6f3fe4e6c5afa2c80d390ccc292ce7ef36e7c2e8d3969"
     },
     {
       "path": "device/phh/treble/bluetooth/audio/hal/Android.bp",
@@ -926,16 +926,22 @@
       "state": "absent-in-publication-checkout"
     },
     {
+      "path": "device/phh/treble/phh-device-props.sh",
+      "state": "present",
+      "bytes": 2846,
+      "sha256": "f51ddd9de61cbab1bff04237bccab57ccb392b86b80dad135e932417cb5edc41"
+    },
+    {
       "path": "device/phh/treble/rw-system.sh",
       "state": "present",
-      "bytes": 58026,
-      "sha256": "fd6efd7c86487d404123dab7ba86297f6f80a8848b129ec9709cd8b00cdc6bfd"
+      "bytes": 54997,
+      "sha256": "7795f45dda7f6f01cf03e1740599d85fd3d109d1fc0b03fbfd7768011235cd85"
     },
     {
       "path": "device/phh/treble/sepolicy/file_contexts",
       "state": "present",
-      "bytes": 1100,
-      "sha256": "a61b2af8cb25f315ce12aa749762040c32d147792391beff45fe12566ee44403"
+      "bytes": 1157,
+      "sha256": "ea13b037183b41ce3199e0fc3aa1d5f096207e5afe36486d344072e25237c312"
     },
     {
       "path": "device/phh/treble/sepolicy/genfs_contexts",
@@ -1042,8 +1048,8 @@
     {
       "path": "device/phh/treble/vndk.rc",
       "state": "present",
-      "bytes": 8926,
-      "sha256": "ccd55d1acbfb994689271d68ee7d7451e2b19a69b8c5f8cb09c7ec2f45eb1d7e"
+      "bytes": 8990,
+      "sha256": "85e35bf2c55b82d8232ad6316bba962d0a32020f140f6407e145de48d09b8660"
     },
     {
       "path": "external/selinux/libselinux/src/label_backends_android.c",
