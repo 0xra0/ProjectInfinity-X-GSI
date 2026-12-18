@@ -1,6 +1,6 @@
 # Build ProjectInfinity-X 4.2 / Android 17 GSI
 
-The December 18 source kit restores the Git revisions used for the boot-tested Vanilla and MindTheGapps images. It includes the pinned baseline manifest, Git bundles for the 44 changed Android projects, the bundle installer, and the build guide. The bundles carry the applied changes and manual ports, including product registration, the MicroTrust boot fix, and the exact TrebleApp prebuilt used by the build. Android source projects and vendor prebuilts are downloaded from their upstream repositories during sync. [Download the build kit](https://github.com/0xra0/ProjectInfinity-X-GSI/releases/download/v4.2-android17-20261218/ProjectInfinity-X-4.2-Android17-20261218-build-kit.tar.xz) · [Build-kit checksum](https://github.com/0xra0/ProjectInfinity-X-GSI/releases/download/v4.2-android17-20261218/BUILD-KIT-SHA256SUMS)
+The December 18 source kit restores the Git revisions used for the boot-tested Vanilla and MindTheGapps images. The kit contains Git bundles for the 44 changed Android projects, `projects.json`, and the bundle installer. The pinned baseline manifest and this build guide are in the repository. The bundles carry the applied changes and manual ports, including product registration, the MicroTrust boot fix, and the exact TrebleApp prebuilt used by the build. Android source projects and vendor prebuilts are downloaded from their upstream repositories during sync. [Download the build kit](https://github.com/0xra0/ProjectInfinity-X-GSI/releases/download/v4.2-android17-20261218/ProjectInfinity-X-4.2-Android17-20261218-build-kit.tar.xz) · [Build-kit checksum](https://github.com/0xra0/ProjectInfinity-X-GSI/releases/download/v4.2-android17-20261218/BUILD-KIT-SHA256SUMS)
 
 ## 1. Prepare the host
 
@@ -27,7 +27,7 @@ repo sync -c --no-clone-bundle --no-tags --optimized-fetch -j4
 
 This manifest pins the original upstream starting revisions, including MindTheGapps `cinnamonbun`. The three pinned Infinity Pixel vendor repositories also come directly from upstream GitLab. This checkout uses direct MindTheGapps inheritance for the GApps product, with Infinity's Pixel GMS inheritance disabled for both products. A clean sync depends on upstream Git and Git LFS availability. [Pinned baseline](../manifests/december18-base.xml)
 
-The manifest in the kit is a copy of the pinned baseline used by this guide. The image manifests under `metadata/` record the finished source revisions, including the unpublished local commits available in the bundles.
+The pinned baseline manifest used by this guide is `manifests/december18-base.xml` in the repository. The manifests under `metadata/` record the finished source revisions used to build the published images, including the local commits carried in the bundles.
 
 ## 3. Restore the release commits
 
