@@ -1,28 +1,110 @@
 name: Device / installation report
-description: Report a reproducible issue with an unofficial GSI release.
+description: Report a reproducible issue with an unofficial ProjectInfinity-X GSI release.
+title: "[Device report] "
+labels: ["bug"]
 body:
-  - type: input
+  - type: markdown
+    attributes:
+      value: |
+        This repository publishes manual-flash ARM64 A/B GSI images. OTA updates are not supported.
+        The December 18 release was validated on `dew` with MediaTek MT6769, HyperOS `OS3.0.301.0.WBNEUXM` (Android 15 vendor), and kernel `6.6.118-android15-8`.
+        Do not include IMEI, phone numbers, account details, serial numbers, or other personal information in logs.
+
+  - type: dropdown
     id: release
     attributes:
-      label: Release tag and variant
-      placeholder: v4.2-android17-20261113, vanilla or gapps
+      label: Release tag
+      options:
+        - v4.2-android17-20261218
+        - Older release
+        - Built from source kit
     validations:
       required: true
+
+  - type: dropdown
+    id: variant
+    attributes:
+      label: Variant
+      options:
+        - Vanilla
+        - MindTheGapps
+        - Both
+    validations:
+      required: true
+
   - type: input
     id: device
     attributes:
-      label: Device model, codename, and stock firmware version
+      label: Device model and codename
+      placeholder: "Example: Redmi Note 12 4G / dew"
     validations:
       required: true
+
+  - type: input
+    id: firmware
+    attributes:
+      label: Stock firmware, vendor, and kernel version
+      description: Include Android version of the stock vendor and exact kernel release.
+      placeholder: "HyperOS OS3.0.301.0.WBNEUXM / 6.6.118-android15-8"
+    validations:
+      required: true
+
+  - type: input
+    id: partitions
+    attributes:
+      label: GSI partition details
+      description: Include ARM64 A/B support, dynamic partitions, active slot, and system partition size.
+      placeholder: "ARM64 A/B, dynamic partitions, slot _a, system 3.1 GiB"
+    validations:
+      required: true
+
   - type: textarea
     id: steps
     attributes:
-      label: Installation steps and reproduction
-      description: Include fastbootd/AVB procedure, data-format status, expected behavior, and actual behavior.
+      label: Installation steps
+      description: Include the GitHub release asset used, checksum verification, fastbootd/AVB procedure, and whether user data was wiped.
     validations:
       required: true
+
+  - type: checkboxes
+    id: area
+    attributes:
+      label: Failing area
+      options:
+        - label: Boot / boot animation / system_server
+        - label: Calls or LTE/4G mobile data
+        - label: 5G mobile data
+        - label: Wi-Fi
+        - label: Bluetooth
+        - label: Camera
+        - label: Fingerprint or FaceControl
+        - label: Display refresh rate
+        - label: Charging
+        - label: Suspend
+        - label: GApps, Play Store, or Google Play services
+        - label: Other
+
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+      description: State what should happen, what happened, and whether the issue is reproducible on both variants.
+    validations:
+      required: true
+
+  - type: textarea
+    id: settings
+    attributes:
+      label: phh Treble / TrebleApp changes
+      description: List only settings changed from the installed defaults. The tested `dew` device needed no changes.
+      placeholder: "No changes / changed setting and value"
+    validations:
+      required: false
+
   - type: textarea
     id: logs
     attributes:
-      label: Redacted logs and hardware observations
-      description: Remove account details, IMEI, phone numbers, serial numbers, and other personal data before attaching logs.
+      label: Redacted logs and evidence
+      description: Attach redacted logcat, dmesg, recovery logs, screenshots, or recordings. Remove personal data first.
+    validations:
+      required: false
