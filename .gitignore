@@ -1,4 +1,20 @@
-artifacts/
+# Generated GSI images and partial uploads
 *.img
 *.img.xz
 *.part-*
+
+# Release packaging outputs
+/*-build-kit.tar.xz
+/BUILD-KIT-SHA256SUMS
+/SHA256SUMS
+/SHA256SUMS-images
+artifacts/
+out/
+
+# Local caches and editor/OS files
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+*.swp
+*~
