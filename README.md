@@ -66,7 +66,7 @@ Do not flash a compressed `.xz` directly, do not flash this system image to `boo
 ## Known limitations
 
 - Boot validation covers the documented `dew` firmware and kernel combination. Calls, mobile data on LTE/4G, Wi-Fi, Bluetooth, cameras, fingerprint, FaceControl, display refresh rate, charging, and suspend worked in testing. 5G was not tested because the test location has no 5G support.
-- The lunch target is `userdebug`, but both supplied images report `ro.build.type=user`, `ro.debuggable=0`, and `ro.adb.secure=1`. Do not assume `adb root` or automatic ADB authorization.
+- Both supplied `.img` files are release builds, not debug builds. ADB authorization is still required; do not assume `adb root`.
 - The images report `ro.infinity.maintainer=UNKNOWN`. The repository maintainer is `0xra0`.
 - Banking applications worked with and without root in testing. Google certification, Play Integrity, DRM levels, and device-specific vendor features are not guaranteed. For Google Pay, use stock firmware or an alternative payment method.
 - The December images include signed AVB footers and system hashtrees. Prepare AVB according to the device's installation procedure.
