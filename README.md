@@ -72,7 +72,7 @@ Do not flash a compressed `.xz` directly, do not flash this system image to `boo
 - The December images include signed AVB footers and system hashtrees. Prepare AVB according to the device's installation procedure.
 - The GApps test logs showed bursts of SurfaceFlinger mapper metadata errors, Google Play services configuration retries, and vendor charging-driver diagnostics. [Device proof](docs/DEVICE_TESTING.md)
 - An OTA updater entry in the UI does not establish a supported OTA upgrade path for these releases. Use the release assets and installation guide.
-- Android 16-era TrebleDroid repositories are used where the selected integration has no Android 17 counterpart. This is a custom Android 17 port, not a claim that every dependency is natively Android 17.
+- This is a native Android 17 build using the selected Android 17 dependency set.
 
 ## Repository contents
 
