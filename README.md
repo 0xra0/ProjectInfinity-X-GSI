@@ -66,6 +66,7 @@ Do not flash a compressed `.xz` directly, do not flash this system image to `boo
 ## Known limitations
 
 - Boot validation covers the documented `dew` firmware and kernel combination. Calls, mobile data on LTE/4G, Wi-Fi, Bluetooth, cameras, fingerprint, FaceControl, display refresh rate, charging, and suspend worked in testing. 5G was not tested because the test location has no 5G support.
+- On the tested `dew`, phh Treble/TrebleApp needs no settings changes after installation; all tested hardware worked with the installed defaults. On other devices, change only the options needed to fix a specific malfunction.
 - Both supplied `.img` files are release builds, not debug builds. ADB authorization is still required; do not assume `adb root`.
 - The images report `ro.infinity.maintainer=UNKNOWN`. The repository maintainer is `0xra0`.
 - Banking applications worked with and without root in testing. Google certification, Play Integrity, DRM levels, and device-specific vendor features are not guaranteed. For Google Pay, use stock firmware or an alternative payment method.

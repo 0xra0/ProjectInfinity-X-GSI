@@ -109,7 +109,7 @@ Check cellular service, emergency-call behavior, Wi-Fi, Bluetooth, camera, finge
 | Image too large / insufficient space | Check decompressed image size and dynamic partition capacity; consider vanilla. Do not delete `product`, `vendor`, or unrelated partitions as a generic fix |
 | Verification error / boot loop | Recheck stock firmware compatibility, the documented AVB procedure, clean data format, and correct ARM64 layout |
 | Encryption/data mount failure | Use the exact device recovery's documented format-data procedure and stock recovery path |
-| Black screen, fingerprint, camera, or IMS failure | Treat as a vendor compatibility issue; collect redacted logs and report the exact firmware/device |
+| Black screen, fingerprint, camera, or IMS failure | Treat as a vendor compatibility issue; on the tested `dew`, phh Treble/TrebleApp needs no settings changes. On other devices, change only the options needed to fix the specific malfunction; collect redacted logs and report the exact firmware/device |
 | ADB unauthorized / `adb root` unavailable | These are release builds with authenticated ADB; authorize on the device and do not assume root |
 
 To roll back, restore the complete matching stock firmware using the manufacturer's supported method. Restoring only a stock `system` image may not reverse AVB or data-format changes. Relocking should only be considered after a complete, verified stock restoration according to the manufacturer; never relock while running this image.
