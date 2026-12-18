@@ -25,6 +25,6 @@ Download one `.img.xz` and verify it with `SHA256SUMS`. Extract it with `unxz -k
 - [Vanilla browser and app installation](https://github.com/0xra0/ProjectInfinity-X-GSI/releases/download/v4.2-android17-20261218/vanilla-browser-and-app-install.mp4)
 - [GApps About device, Play Store, and System UI](https://github.com/0xra0/ProjectInfinity-X-GSI/releases/download/v4.2-android17-20261218/gapps-play-store-and-system-ui.mp4)
 
-The recordings show the system and Play Store UI running. Google account sign-in, Play Integrity, and other hardware combinations remain unverified. GApps logs contained recurring graphics mapper errors, Google configuration retries, and vendor charging diagnostics. [ADB evidence and diagnostic notes](https://github.com/0xra0/ProjectInfinity-X-GSI/blob/v4.2-android17-20261218/docs/DEVICE_TESTING.md)
+The recordings show the system and Play Store UI running. GApps booted and worked in testing, including Play Store and Google Play services. Google account sign-in, Play Integrity, and other hardware combinations remain unverified. [Device proof](https://github.com/0xra0/ProjectInfinity-X-GSI/blob/v4.2-android17-20261218/docs/DEVICE_TESTING.md)
 
 This unofficial release supersedes the November 13 experimental images.
